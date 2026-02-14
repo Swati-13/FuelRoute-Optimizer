@@ -1,0 +1,64 @@
+openapi: 3.0.3
+info:
+  title: Fuel Optimization API
+  version: 1.0.0
+  description: API for optimal fuel stops and routing
+paths:
+  /api/route/:
+    get:
+      operationId: route_retrieve
+      description: Calculate optimal fuel stops along a route
+      parameters:
+      - in: query
+        name: finish_location
+        schema:
+          type: string
+          minLength: 1
+        required: true
+      - in: query
+        name: fuel_capacity
+        schema:
+          type: number
+          format: double
+          default: 500.0
+      - in: query
+        name: mpg
+        schema:
+          type: number
+          format: double
+          default: 10.0
+      - in: query
+        name: range_miles
+        schema:
+          type: number
+          format: double
+          default: 500.0
+      - in: query
+        name: start_location
+        schema:
+          type: string
+          minLength: 1
+        required: true
+      tags:
+      - route
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+components:
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid
